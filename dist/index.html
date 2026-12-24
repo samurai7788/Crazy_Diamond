@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#101913">
+<meta name="description" content="Исследуй затерянные руины, собирай кристаллы и решай головоломки.">
+<title>Gemtrail · Затерянное святилище</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://telegram.org/js/telegram-web-app.js" async></script>
+</head>
+<body>
+<main class="game-shell">
+  <header class="topbar">
+    <div class="brand"><div class="brand-gem"><img src="assets/jerry-portrait.png" alt="Джерри"></div><div><h1>GEMTRAIL</h1><p>ЗАТЕРЯННОЕ СВЯТИЛИЩЕ</p></div></div>
+    <div class="top-actions">
+      <button class="icon-btn" id="restart" title="Начать уровень заново" aria-label="Начать уровень заново">↻</button>
+      <button class="icon-btn" id="pause" title="Пауза" aria-label="Пауза"><span class="pause-icon"></span></button>
+    </div>
+  </header>
+  <div class="levelbar">
+    <button class="level-select" id="levels"><span class="stage-tag">УРОВЕНЬ <span id="stage-number">01/10</span></span><strong id="stage-title">Врата мха</strong><span class="chevron">⌄</span></button>
+    <div class="stage-dots" id="stage-dots" aria-label="Прогресс по уровням"></div>
+  </div>
+  <section class="hud" aria-label="Состояние игры">
+    <div class="stat"><span class="stat-label">ЖИЗНИ</span><div class="hearts" id="hearts" aria-label="Жизни: 3"></div></div>
+    <div class="stat crystal-stat"><span class="stat-label">КРИСТАЛЛЫ</span><strong class="stat-value"><span class="hud-gem">◆</span><span id="gem-count">0/6</span></strong></div>
+    <div class="stat"><span class="stat-label">КЛЮЧ</span><strong id="key-state" class="key-state">—</strong></div>
+    <div class="stat"><span class="stat-label">ХОДЫ</span><strong id="moves" class="stat-value">0</strong></div>
+  </section>
+  <div class="game-frame">
+    <canvas id="board" aria-label="Игровое поле подземелья" width="720" height="624" tabindex="0"></canvas>
+    <div id="overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-labelledby="overlay-title"><div class="panel" id="panel"></div></div>
+  </div>
+  <div class="message" aria-live="polite"><span class="message-gem">✦</span><span id="message">Собери все кристаллы, открой сундук и найди выход.</span></div>
+  <section class="controls" aria-label="Управление">
+    <div class="dpad">
+      <button class="dir up" data-dir="up" aria-label="Движение вверх"><span>▲</span></button>
+      <button class="dir left" data-dir="left" aria-label="Движение влево"><span>◀</span></button>
+      <div class="dpad-core"><span>✦</span></div>
+      <button class="dir right" data-dir="right" aria-label="Движение вправо"><span>▶</span></button>
+      <button class="dir down" data-dir="down" aria-label="Движение вниз"><span>▼</span></button>
+    </div>
+    <div class="control-side">
+      <button class="action-btn" id="action" aria-label="Разбить треснувшую стену (пробел)"><span class="pickaxe" aria-hidden="true">⛏</span><span>УДАР</span></button>
+      <button class="help-btn" id="help">? &nbsp; Как играть</button>
+    </div>
+  </section>
+  <footer><span>Свайп, стрелки или WASD</span><span id="connection">ОДИНОЧНАЯ ИГРА</span></footer>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>

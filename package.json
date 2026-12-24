@@ -1,0 +1,12 @@
+{
+  "name": "gemtrail",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Gemtrail — Russian-language HTML5 dungeon adventure and Telegram Mini App",
+  "engines": {"node": ">=18"},
+  "scripts": {
+    "test": "node tests/verify.mjs && node tests/ui-smoke.mjs",
+    "start:bot": "node bot/telegram-bot.mjs"
+  }
+}
